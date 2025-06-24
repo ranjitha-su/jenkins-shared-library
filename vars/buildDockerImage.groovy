@@ -1,6 +1,6 @@
 #!/user/bin/env groovy
 
-def call() {
+def call(String imageName) {
     echo "Building docker image..."
-    sh 'docker build -t ranjithasu/java-maven-app:1.0 .'
+    sh "docker build -t $imageName ."
 }
