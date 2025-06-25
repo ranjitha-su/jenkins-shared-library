@@ -21,6 +21,6 @@ class Main {
 
     def pushImage(String imageName) {
         script.echo "Pushing docker image..."
-        sh "docker push $imageName"
+        script.sh "docker push $imageName"
     }
 }
