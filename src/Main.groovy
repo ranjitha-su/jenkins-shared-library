@@ -14,7 +14,7 @@ class Main {
 
     def dockerLogin(){
         script.echo "Logging into docker..."
-        script.withCredentials ([usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'USR', passwordVariable: 'PWD')]){
+        script.withCredentials ([script.usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'USR', passwordVariable: 'PWD')]){
             script.sh "echo ${script.PWD} | docker login -u ${script.USR} --password-stdin"
         }
     }
