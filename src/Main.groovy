@@ -5,6 +5,7 @@ class Main {
     def script
 
     Main(script) {
+        echo "Building "
         this.script = script
     }
 
