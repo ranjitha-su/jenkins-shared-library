@@ -1,5 +1,7 @@
 #!/user/bin/env groovy
 
 def call() {
-    return new Main(this).dockerLogin()
+    withCredentials ([script.usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'USR', passwordVariable: 'PWD')]){
+        return new Main(this).dockerLogin(env.USR, env.PWD)
+    }
 }

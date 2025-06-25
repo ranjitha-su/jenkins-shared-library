@@ -3,6 +3,7 @@
 class Main {
 
     def script
+
     Main(script) {
         this.script = script
     }
@@ -12,11 +13,9 @@ class Main {
         script.sh "docker build -t $imageName ."
     }
 
-    def dockerLogin(){
+    def dockerLogin(String username, String password) {
         script.echo "Logging into docker..."
-        script.withCredentials ([script.usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'USR', passwordVariable: 'PWD')]){
-            script.sh "echo $PWD | docker login -u $USR --password-stdin"
-        }
+        script.sh "echo $username | docker login -u $password --password-stdin"
     }
 
     def pushImage(String imageName) {
