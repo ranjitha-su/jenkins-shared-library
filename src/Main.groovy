@@ -6,6 +6,7 @@ class Main {
 
     Main(script) {
         this.script = script
+        script.echo "Building a pipeline for branch ${script.GIT_BRANCH}"
     }
 
     def buildImage(String imageName) {
@@ -15,7 +16,7 @@ class Main {
 
     def dockerLogin(String username, String password) {
         script.echo "Logging into docker..."
-        script.sh "echo $username | docker login -u $password --password-stdin"
+        script.sh "echo $password | docker login -u $username --password-stdin"
     }
 
     def pushImage(String imageName) {
