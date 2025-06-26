@@ -19,6 +19,11 @@ class Main {
         script.sh "echo $password | docker login -u $username --password-stdin"
     }
 
+    def gitlabApi() {
+        script.echo "Getting gitlab projects..."
+        script.sh "curl --header \"PRIVATE-TOKEN: ${script.GITLAB_TOKEN}\" https://gitlab.com/api/v4/projects"
+    }
+
     def pushImage(String imageName) {
         script.echo "Pushing docker image..."
         script.sh "docker push $imageName"
