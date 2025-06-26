@@ -19,9 +19,12 @@ class Main {
         script.sh "echo $password | docker login -u $username --password-stdin"
     }
 
-    def gitlabApi() {
-        script.echo "Getting gitlab projects..."
-        script.sh "curl --header \"PRIVATE-TOKEN: ${script.GITLAB_TOKEN}\" https://gitlab.com/api/v4/projects?owned\\=true"
+    def gitlabApiCommitVersionUpdate() {
+        script.echo "Commit app version update..."
+        script.sh "git remote set-url origin https://${script.GIT_USER}:${script.GIT_PWD}@gitlab.com/ranjitha-su-group/java-maven-app.git"
+        script.sh "git add ."
+        script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
+        script.sh "git push origin HEAD:jenkins-shared-lib"
     }
 
     def pushImage(String imageName) {
