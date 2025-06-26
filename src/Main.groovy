@@ -21,7 +21,7 @@ class Main {
 
     def gitlabApi() {
         script.echo "Getting gitlab projects..."
-        script.sh "curl --header \"PRIVATE-TOKEN: ${script.GITLAB_TOKEN}\" https://gitlab.com/api/v4/projects"
+        script.sh "curl --header \"PRIVATE-TOKEN: ${script.GITLAB_TOKEN}\" https://gitlab.com/api/v4/projects?owned\\=true"
     }
 
     def pushImage(String imageName) {
