@@ -23,6 +23,7 @@ class Main {
         script.echo "Commit app version update..."
         script.sh "git config --global user.email \"jenkins@example.com\""
         script.sh "git config --global user.name \"Jenkins\""
+        script.sh "git branch"
         script.sh "git remote set-url origin https://${script.GIT_USER}:${script.GIT_PWD}@gitlab.com/ranjitha-su-group/java-maven-app.git"
         script.sh "git add ."
         script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
