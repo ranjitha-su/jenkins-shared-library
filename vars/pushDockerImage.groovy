@@ -1,6 +1,5 @@
 #!/user/bin/env groovy
 
-def call() {
-    echo "Pushing image to docker hub private repository..."
-    sh 'docker push ranjithasu/java-maven-app:1.0'
+def call(String imageName) {
+    return new Main(this).pushImage(imageName)
 }
