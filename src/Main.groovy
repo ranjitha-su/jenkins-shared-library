@@ -40,10 +40,9 @@ class Main {
         script.sh "git config --global user.name \"Jenkins\""
         script.sh "git branch"
         script.sh "git remote set-url origin https://$gitUser:$gitPwd@$gitRepoUrl"
-        script.sh "echo $gitUser:$gitPwd"
         script.sh "git add ."
         script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
-        script.sh "git push origin HEAD:jenkins-gitlab-api"
+        script.sh "git push origin HEAD:${env.BRANCH_NAME}"
     }
 
     def pushImage(String imageName) {
