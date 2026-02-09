@@ -40,7 +40,7 @@ class Main {
         script.sh "git config --global user.email \"jenkins@example.com\""
         script.sh "git config --global user.name \"Jenkins\""
         script.sh "git branch"
-        script.sh "git remote set-url origin https://$gitUser:$gitPwd@$gitRepoUrl"
+        script.sh "git remote set-url origin https://$gitUser:$encodedPass@$gitRepoUrl"
         script.sh "git add ."
         script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
         script.sh "git push origin HEAD:${branchName}"
