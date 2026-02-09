@@ -34,12 +34,12 @@ class Main {
         script.sh "echo $password | docker login -u $username --password-stdin"
     }
 
-    def gitlabApiCommitVersionUpdate(String gitUser, String gitPwd) {
+    def gitlabApiCommitVersionUpdate(String gitUser, String gitPwd, String gitRepoUrl) {
         script.echo "Commit app version update..."
         script.sh "git config --global user.email \"jenkins@example.com\""
         script.sh "git config --global user.name \"Jenkins\""
         script.sh "git branch"
-        script.sh "git remote set-url origin https://$gitUser:$gitPwd@gitlab.com/ranjitha-su-group/java-maven-app.git"
+        script.sh "git remote set-url origin https://$gitUser:$gitPwd@$gitRepoUrl"
         script.sh "echo $gitUser:$gitPwd"
         script.sh "git add ."
         script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
