@@ -2,5 +2,5 @@
 
 def call() {
     echo "Building application jar..."
-    sh 'mvn clean package'
+    return new Main(this).buildMavenJar()
 }

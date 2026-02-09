@@ -9,6 +9,16 @@ class Main {
         script.echo "Building a pipeline for branch ${script.GIT_BRANCH}"
     }
 
+    def runMavenTests() {
+        script.echo "Building docker image..."
+        script.sh "mvn test"
+    }
+
+    def buildMavenJar() {
+        script.echo "Building docker image..."
+        script.sh "mvn clean package"
+    }
+
     def buildImage(String imageName) {
         script.echo "Building docker image..."
         script.sh "docker build -t $imageName ."
