@@ -36,13 +36,17 @@ class Main {
 
     def gitlabApiCommitVersionUpdate(String gitUser, String gitPwd, String gitRepoUrl) {
         script.echo "Commit app version update..."
-        script.sh "git config --global user.email \"jenkins@example.com\""
-        script.sh "git config --global user.name \"Jenkins\""
-        script.sh "git branch"
-        script.sh "git remote set-url origin https://$gitUser:$gitPwd@$gitRepoUrl"
-        script.sh "git add ."
-        script.sh 'git commit -m "jenkins-ci: Incrementing app version"'
-        script.sh "git push origin HEAD:${env.BRANCH_NAME}"
+        def encodedPass = URLEncoder.encode(gitPwd, "UTF-8")
+        sh """
+        git config --global user.email \\"jenkins@example.com\\"
+        git config --global user.name \\"Jenkins\\"
+        git branch
+        git remote set-url origin https://$gitUser:$encodedPass@$gitRepoUrl
+        git add .
+        git commit -m "jenkins-ci: Incrementing app version"
+        git push origin HEAD:${env.BRANCH_NAME}
+        """
+
     }
 
     def pushImage(String imageName) {
