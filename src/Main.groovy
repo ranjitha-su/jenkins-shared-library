@@ -14,6 +14,11 @@ class Main {
         script.sh "mvn test"
     }
 
+    def incrementMavenAppVersion() {
+        script.echo "Increment maven app version"
+        script.sh "mvn build-helper:parse-version versions:set -DnewVersion=\\\${parsedVersion.majorVersion}.\\\${parsedVersion.minorVersion}.\\\${parsedVersion.nextIncrementalVersion} versions:commit"
+    }
+
     def buildMavenJar() {
         script.echo "Building docker image..."
         script.sh "mvn clean package"
@@ -45,4 +50,6 @@ class Main {
         script.echo "Pushing docker image..."
         script.sh "docker push $imageName"
     }
+
+
 }
