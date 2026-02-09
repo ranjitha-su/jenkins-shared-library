@@ -34,7 +34,7 @@ class Main {
         script.sh "echo $password | docker login -u $username --password-stdin"
     }
 
-    def gitlabApiCommitVersionUpdate(String gitUser, String gitPwd, String gitRepoUrl) {
+    def gitlabApiCommitVersionUpdate(String gitUser, String gitPwd, String gitRepoUrl, String branchName) {
         script.echo "Commit app version update..."
         def encodedPass = URLEncoder.encode(gitPwd, "UTF-8")
         sh """
@@ -44,7 +44,7 @@ class Main {
         git remote set-url origin https://$gitUser:$encodedPass@$gitRepoUrl
         git add .
         git commit -m "jenkins-ci: Incrementing app version"
-        git push origin HEAD:${env.BRANCH_NAME}
+        git push origin HEAD:${branchName}
         """
 
     }
